@@ -1,0 +1,25 @@
+AUTO SYSTEM – versión instalable para Android (PWA)
+
+CONTENIDO
+- index.html: aplicación.
+- manifest.webmanifest: nombre, icono y configuración de instalación.
+- service-worker.js: caché para abrir la aplicación sin conexión después de la primera carga.
+- icons/: iconos de la aplicación.
+
+IMPORTANTE
+Para instalarla como aplicación PWA en Android, los archivos deben estar publicados en un sitio HTTPS.
+Abrir index.html directamente desde el teléfono sirve para probar la página, pero NO habilita la instalación PWA ni el funcionamiento del service worker.
+
+PUBLICACIÓN SENCILLA CON GITHUB PAGES
+1. Entra a https://github.com y crea una cuenta o inicia sesión.
+2. Crea un repositorio nuevo, por ejemplo: auto-system.
+3. Sube todos los archivos y carpetas de este paquete (index.html, manifest.webmanifest, service-worker.js e icons).
+4. En el repositorio entra a Settings > Pages.
+5. En “Build and deployment”, elige “Deploy from a branch”, selecciona “main” y “/(root)”, y guarda.
+6. Espera a que GitHub Pages publique la dirección HTTPS.
+7. Abre esa dirección en Chrome desde tu Infinix.
+8. Pulsa el menú ⋮ y selecciona “Instalar aplicación” o “Agregar a pantalla principal”.
+
+DATOS
+Los datos de vehículo y trabajos seleccionados se guardan localmente en el navegador del dispositivo mediante localStorage. No se sincronizan automáticamente entre teléfonos y computadoras. Haz copias de tus presupuestos importantes.
+Los precios son referenciales y deben revisarse. El IVA configurado en esta versión es un valor editable en el código y debe confirmarse según la tasa vigente antes de usar presupuestos reales.

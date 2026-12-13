@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111d36">
+<meta name="description" content="Gestión de mantenimiento y reparación de vehículos convencionales, híbridos y eléctricos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<title>AUTO SYSTEM | Gestión Automotriz</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#172033;--muted:#68758b;--line:#e4e9f1;--blue:#2457d6;--blue2:#173fa8;--green:#12805c;--red:#c23b45;--shadow:0 8px 28px rgba(24,42,78,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:#111d36;color:white;padding:20px 4.5%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:12px;background:linear-gradient(135deg,#3975ff,#173fa8);display:grid;place-items:center;font-size:23px}.brand h1{font-size:19px;margin:0;letter-spacing:.5px}.brand small{color:#b8c5df}
+.header-right{font-size:12px;color:#c8d3e8;text-align:right}
+.layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 83px)}
+aside{background:#182642;padding:22px 14px;color:#dce5f5}.nav-title{font-size:10px;color:#8fa1c1;text-transform:uppercase;letter-spacing:1.4px;padding:8px 12px}
+nav button{width:100%;border:0;background:transparent;color:#dce5f5;text-align:left;padding:12px;border-radius:9px;margin:3px 0;cursor:pointer;font-size:13px}nav button.active,nav button:hover{background:#2b4168;color:#fff}
+main{padding:28px 3.5%;max-width:1500px;width:100%;margin:auto}.page{display:none}.page.active{display:block}
+h2{margin:0 0 7px;font-size:24px}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:17px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:9px}.panel{padding:20px;margin-bottom:18px}.panel h3{margin:0 0 16px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+label{display:block;font-size:12px;color:#526078;font-weight:600;margin-bottom:6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8dfeb;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457d618}
+.field{min-width:0}.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--blue);color:white;font-weight:650;font-size:13px;cursor:pointer}.btn:hover{background:var(--blue2)}.btn.secondary{background:#eaf0ff;color:#214bb5}.btn.dark{background:#263650}.btn.danger{background:#fff0f0;color:var(--red)}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.service-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.service{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:flex-start}.service input{width:auto;margin-top:3px;accent-color:var(--blue)}.service b{font-size:13px;display:block}.service small{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#637089;background:#f7f9fc;font-weight:700}th,td{padding:11px 9px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}.totals{margin-left:auto;max-width:340px;padding-top:12px}.total-line{display:flex;justify-content:space-between;padding:6px 0;font-size:13px}.grand{border-top:1px solid var(--line);margin-top:7px;padding-top:12px;font-size:19px;font-weight:800}
+.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;background:#edf3ff;color:#2457d6}.muted{color:var(--muted)}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+.notice{background:#fff8e8;border:1px solid #f1dfb4;color:#775719;padding:12px 14px;border-radius:9px;font-size:12px;line-height:1.5;margin-bottom:16px}
+footer{text-align:center;color:#8a95a8;font-size:11px;padding:20px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{padding:10px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}.nav-title{display:none}.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){main{padding:20px 13px}.grid2,.service-list{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}header{padding:15px}.header-right{display:none}}
+@media print{header,aside,.no-print,.sub,footer{display:none!important}.layout{display:block}main{padding:0;max-width:none}.page{display:none!important}#quote.page{display:block!important}.panel,.stat{box-shadow:none;border:0}.panel{padding:5px}.print-only{display:block!important}body{background:white}}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🚘</div><div><h1>AUTO SYSTEM</h1><small>Gestión de mantenimiento y reparación automotriz</small></div></div>
+ <div class="header-right">SISTEMA DE TALLER<br><span id="today"></span></div>
+</header>
+<div class="layout">
+<aside>
+ <div class="nav-title">Menú principal</div>
+ <nav>
+  <button class="active" data-page="dashboard">▦ &nbsp; Panel principal</button>
+  <button data-page="vehicle">🚗 &nbsp; Datos del vehículo</button>
+  <button data-page="services">🔧 &nbsp; Servicios y trabajos</button>
+  <button data-page="inventory">🧰 &nbsp; Consumibles y repuestos</button>
+  <button data-page="quote">🧾 &nbsp; Presupuesto</button>
+ </nav>
+</aside>
+<main>
+<section id="dashboard" class="page active">
+ <h2>Panel principal</h2><p class="sub">Administra los trabajos y genera presupuestos para vehículos convencionales, híbridos y eléctricos.</p>
+ <div class="cards">
+  <div class="stat"><span>Tipo de sistema</span><strong style="font-size:18px">3 categorías</strong></div>
+  <div class="stat"><span>Servicios disponibles</span><strong id="serviceCount">12</strong></div>
+  <div class="stat"><span>Trabajos seleccionados</span><strong id="selectedCount">0</strong></div>
+  <div class="stat"><span>Total estimado</span><strong id="dashTotal">$0.00</strong></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><h3>¿Qué puedes hacer?</h3><p class="muted" style="font-size:13px;line-height:1.8">Registra los datos del vehículo, selecciona uno o varios mantenimientos o reparaciones y consulta automáticamente los consumibles, repuestos, mano de obra y el valor total.</p><button class="btn" onclick="go('vehicle')">Registrar vehículo</button></div>
+  <div class="panel"><h3>Flujo de trabajo</h3><ol class="muted" style="font-size:13px;line-height:2"><li>Ingresar información del vehículo.</li><li>Seleccionar los trabajos solicitados.</li><li>Revisar materiales y costos calculados.</li><li>Generar e imprimir el presupuesto.</li></ol></div>
+ </div>
+ <div class="notice">Los precios incluidos son referenciales y editables. Deben ajustarse a los costos reales de repuestos, consumibles y mano de obra de cada taller.</div>
+</section>
+
+<section id="vehicle" class="page">
+ <h2>Datos del vehículo</h2><p class="sub">Ingresa la información para identificar el vehículo que recibirá el servicio.</p>
+ <div class="panel">
+  <div class="formgrid">
+   <div class="field"><label>Nombre del cliente</label><input id="client" placeholder="Ej. Juan Pérez"></div>
+   <div class="field"><label>Teléfono</label><input id="phone" placeholder="09XXXXXXXX"></div>
+   <div class="field"><label>Placa</label><input id="plate" placeholder="ABC-1234"></div>
+   <div class="field"><label>Marca</label><input id="brand" placeholder="Ej. Toyota"></div>
+   <div class="field"><label>Modelo</label><input id="model" placeholder="Ej. Corolla"></div>
+   <div class="field"><label>Año</label><input id="year" type="number" placeholder="2022"></div>
+   <div class="field"><label>Kilometraje (km)</label><input id="km" type="number" placeholder="85000"></div>
+   <div class="field"><label>Tipo de vehículo</label><select id="type"><option>Convencional</option><option>Híbrido</option><option>Eléctrico</option></select></div>
+   <div class="field"><label>Combustible / energía</label><select id="energy"><option>Gasolina</option><option>Diésel</option><option>Gasolina / eléctrico</option><option>Eléctrico (batería)</option></select></div>
+  </div>
+  <div class="btnrow"><button class="btn" onclick="saveVehicle()">Guardar datos</button><button class="btn secondary" onclick="go('services')">Continuar a servicios →</button></div>
+  <p id="vehicleMsg" class="muted" style="font-size:12px"></p>
+ </div>
+</section>
+
+<section id="services" class="page">
+ <h2>Servicios y trabajos</h2><p class="sub">Selecciona los mantenimientos o reparaciones que solicita el cliente.</p>
+ <div class="panel">
+  <div class="formgrid" style="margin-bottom:18px">
+   <div class="field"><label>Filtrar por sistema</label><select id="filter" onchange="renderServices()"><option value="Todos">Todos los sistemas</option><option value="Motor">Motor</option><option value="Frenos">Frenos</option><option value="Transmisión">Transmisión</option><option value="Suspensión">Suspensión</option><option value="Eléctrico">Eléctrico y electrónico</option><option value="Híbrido/eléctrico">Híbrido y eléctrico</option><option value="General">General</option></select></div>
+   <div class="field"><label>Buscar trabajo</label><input id="search" placeholder="Ej. cambio de aceite" oninput="renderServices()"></div>
+  </div>
+  <div id="serviceList" class="service-list"></div>
+  <div class="btnrow"><button class="btn" onclick="updateQuote();go('quote')">Ver presupuesto →</button><button class="btn secondary" onclick="clearJobs()">Limpiar selección</button></div>
+ </div>
+</section>
+
+<section id="inventory" class="page">
+ <h2>Consumibles y repuestos</h2><p class="sub">Detalle de materiales asociados a los trabajos seleccionados. Los valores se pueden modificar.</p>
+ <div class="panel"><div id="materialsTable"></div></div>
+ <div class="notice">Los consumibles se calculan según el servicio elegido. En una reparación real, la cantidad y especificación deben confirmarse con el manual del fabricante y la inspección del vehículo.</div>
+</section>
+
+<section id="quote" class="page">
+ <h2>Presupuesto del servicio</h2><p class="sub">Resumen de trabajos, materiales, mano de obra e importe estimado.</p>
+ <div class="panel">
+  <div class="print-only"><h2>AUTO SYSTEM – Presupuesto de taller</h2></div>
+  <div id="vehicleSummary" style="font-size:13px;line-height:1.8;margin-bottom:16px"></div>
+  <h3>Trabajos seleccionados</h3>
+  <div id="jobsTable"></div>
+  <div class="totals" id="totals"></div>
+  <div class="btnrow no-print"><button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button><button class="btn secondary" onclick="go('services')">Modificar trabajos</button><button class="btn dark" onclick="newQuote()">Nuevo presupuesto</button></div>
+  <p class="print-only muted" style="font-size:11px;margin-top:25px">Presupuesto referencial. Los trabajos y repuestos definitivos se confirman luego de la inspección técnica.</p>
+ </div>
+</section>
+<div class="no-print" style="text-align:center;margin:10px 0 0"><button id="installAppButton" class="btn" style="display:none" onclick="installAutoSystem()">⬇ Instalar AUTO SYSTEM</button></div>
+<footer>AUTO SYSTEM · Proyecto académico de Electromovilidad · Precios referenciales en USD</footer>
+</main>
+</div>
+<script>
+const catalog=[
+{id:1,name:"Cambio de aceite y filtro",cat:"Motor",kind:"Preventivo",labor:18,items:[["Aceite de motor (4 L)",1,24],["Filtro de aceite",1,6],["Arandela de tapón",1,1]]},
+{id:2,name:"Cambio de filtro de aire",cat:"Motor",kind:"Preventivo",labor:6,items:[["Filtro de aire",1,12]]},
+{id:3,name:"Cambio de bujías",cat:"Motor",kind:"Preventivo",labor:20,items:[["Bujías",4,7]]},
+{id:4,name:"Limpieza de inyectores",cat:"Motor",kind:"Correctivo",labor:25,items:[["Limpiador de inyectores",1,8],["Juntas / sellos",1,5]]},
+{id:5,name:"Cambio de pastillas de freno",cat:"Frenos",kind:"Preventivo",labor:22,items:[["Juego de pastillas",1,32],["Limpiador de frenos",1,6]]},
+{id:6,name:"Cambio de líquido de frenos",cat:"Frenos",kind:"Preventivo",labor:20,items:[["Líquido de frenos DOT 4 (1 L)",1,12]]},
+{id:7,name:"Cambio de aceite de transmisión",cat:"Transmisión",kind:"Preventivo",labor:25,items:[["Aceite de transmisión (4 L)",1,38],["Empaque",1,8]]},
+{id:8,name:"Revisión de suspensión",cat:"Suspensión",kind:"Diagnóstico",labor:18,items:[["Lubricante / limpiador",1,5]]},
+{id:9,name:"Diagnóstico electrónico con escáner",cat:"Eléctrico",kind:"Diagnóstico",labor:20,items:[["Material de limpieza de contactos",1,5]]},
+{id:10,name:"Revisión de batería de 12 V",cat:"Eléctrico",kind:"Diagnóstico",labor:15,items:[["Limpiador de bornes",1,4]]},
+{id:11,name:"Diagnóstico de batería de alto voltaje",cat:"Híbrido/eléctrico",kind:"Diagnóstico",labor:45,items:[["Guantes dieléctricos (uso / inspección)",1,8],["Material de limpieza",1,3]]},
+{id:12,name:"Inspección del sistema de refrigeración de batería",cat:"Híbrido/eléctrico",kind:"Preventivo",labor:35,items:[["Refrigerante especificado",1,18],["Material de limpieza",1,4]]},
+{id:13,name:"Revisión del motor eléctrico e inversor",cat:"Híbrido/eléctrico",kind:"Diagnóstico",labor:40,items:[["Limpiador de contactos",1,7]]},
+{id:14,name:"Cambio de refrigerante del motor",cat:"Motor",kind:"Preventivo",labor:20,items:[["Refrigerante (4 L)",1,16]]},
+{id:15,name:"Cambio de amortiguadores delanteros",cat:"Suspensión",kind:"Correctivo",labor:55,items:[["Amortiguadores delanteros (par)",1,110]]},
+{id:16,name:"Reparación de sistema de iluminación",cat:"Eléctrico",kind:"Correctivo",labor:18,items:[["Fusibles / conectores",1,6],["Cable eléctrico",2,1.5]]}
+];
+let selected=new Set(JSON.parse(localStorage.getItem('autosystem_selected')||'[]')),
+    vehicle=JSON.parse(localStorage.getItem('autosystem_vehicle')||'{}');
+const money=n=>"$"+Number(n||0).toFixed(2);
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='quote')updateQuote();if(id==='inventory')renderMaterials();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.getElementById('today').textContent=new Date().toLocaleDateString('es-EC',{year:'numeric',month:'long',day:'numeric'});
+function saveVehicle(){['client','phone','plate','brand','model','year','km','type','energy'].forEach(k=>vehicle[k]=document.getElementById(k).value.trim());localStorage.setItem('autosystem_vehicle',JSON.stringify(vehicle));document.getElementById('vehicleMsg').textContent='Datos del vehículo guardados correctamente en este dispositivo.';updateQuote()}
+function renderServices(){let f=document.getElementById('filter').value,s=document.getElementById('search').value.toLowerCase();let arr=catalog.filter(x=>(f==='Todos'||x.cat===f)&&(x.name.toLowerCase().includes(s)||x.cat.toLowerCase().includes(s)));document.getElementById('serviceList').innerHTML=arr.map(x=>`<label class="service"><input type="checkbox" ${selected.has(x.id)?'checked':''} onchange="toggleJob(${x.id},this.checked)"><span><b>${x.name}</b><small>${x.cat} · ${x.kind}<br>Mano de obra: ${money(x.labor)} · Materiales: ${money(x.items.reduce((a,i)=>a+i[1]*i[2],0))}</small></span></label>`).join('')||'<div class="empty">No se encontraron servicios.</div>';updateStats()}
+function toggleJob(id,on){on?selected.add(id):selected.delete(id);localStorage.setItem('autosystem_selected',JSON.stringify([...selected]));updateStats()}
+function clearJobs(){selected.clear();localStorage.setItem('autosystem_selected','[]');renderServices();updateQuote()}
+function rows(){return catalog.filter(x=>selected.has(x.id))}
+function totals(){let labor=rows().reduce((a,x)=>a+x.labor,0),materials=rows().reduce((a,x)=>a+x.items.reduce((b,i)=>b+i[1]*i[2],0),0),subtotal=labor+materials,iva=subtotal*.15;return{labor,materials,subtotal,iva,total:subtotal+iva}}
+function updateStats(){let t=totals();document.getElementById('selectedCount').textContent=selected.size;document.getElementById('dashTotal').textContent=money(t.total);document.getElementById('serviceCount').textContent=catalog.length}
+function updateQuote(){let v=vehicle;document.getElementById('vehicleSummary').innerHTML=`<b>Cliente:</b> ${v.client||'No registrado'} &nbsp; <b>Teléfono:</b> ${v.phone||'—'}<br><b>Vehículo:</b> ${[v.brand,v.model,v.year].filter(Boolean).join(' ')||'No registrado'} &nbsp; <b>Placa:</b> ${v.plate||'—'}<br><b>Tipo:</b> ${v.type||'—'} &nbsp; <b>Energía:</b> ${v.energy||'—'} &nbsp; <b>Kilometraje:</b> ${v.km?v.km+' km':'—'}`;
+let r=rows();document.getElementById('jobsTable').innerHTML=r.length?`<table><thead><tr><th>Servicio</th><th>Tipo</th><th>Mano de obra</th><th>Materiales</th><th>Total</th></tr></thead><tbody>${r.map(x=>{let m=x.items.reduce((a,i)=>a+i[1]*i[2],0);return `<tr><td>${x.name}</td><td>${x.kind}</td><td>${money(x.labor)}</td><td>${money(m)}</td><td>${money(x.labor+m)}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Todavía no has seleccionado trabajos. Ve a “Servicios y trabajos”.</div>';
+let t=totals();document.getElementById('totals').innerHTML=`<div class="total-line"><span>Mano de obra</span><b>${money(t.labor)}</b></div><div class="total-line"><span>Consumibles y repuestos</span><b>${money(t.materials)}</b></div><div class="total-line"><span>Subtotal</span><b>${money(t.subtotal)}</b></div><div class="total-line"><span>IVA (15% referencial)</span><b>${money(t.iva)}</b></div><div class="total-line grand"><span>TOTAL</span><span>${money(t.total)}</span></div>`;updateStats()}
+function renderMaterials(){let arr=rows().flatMap(x=>x.items.map(i=>({service:x.name,name:i[0],qty:i[1],price:i[2]})));document.getElementById('materialsTable').innerHTML=arr.length?`<table><thead><tr><th>Servicio</th><th>Consumible / repuesto</th><th>Cant.</th><th>Precio unit.</th><th>Subtotal</th></tr></thead><tbody>${arr.map(i=>`<tr><td>${i.service}</td><td>${i.name}</td><td>${i.qty}</td><td>${money(i.price)}</td><td>${money(i.qty*i.price)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Selecciona uno o más servicios para visualizar los materiales necesarios.</div>'}
+function newQuote(){if(confirm('¿Deseas iniciar un presupuesto nuevo? Se borrarán los datos y trabajos actuales.')){selected.clear();vehicle={};localStorage.removeItem('autosystem_selected');localStorage.removeItem('autosystem_vehicle');['client','phone','plate','brand','model','year','km'].forEach(k=>document.getElementById(k).value='');document.getElementById('type').value='Convencional';document.getElementById('energy').value='Gasolina';renderServices();updateQuote();go('vehicle')}}
+renderServices();updateQuote();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.log('Service worker:', err)));
+}
+let installPrompt;
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  const button = document.getElementById('installAppButton');
+  if (button) button.style.display = 'inline-block';
+});
+async function installAutoSystem() {
+  if (!installPrompt) {
+    alert('Si ya estás en Chrome, abre el menú ⋮ y selecciona “Instalar aplicación” o “Agregar a pantalla principal”.');
+    return;
+  }
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+}
+</script>
+
+</body>
+</html>
